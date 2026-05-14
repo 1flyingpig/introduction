@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简介 - 我的专属主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* 全局样式 */
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: white;
+            text-align: center;
+            padding: 60px 0;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* 导航栏 */
+        nav {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            background: #4a90e2;
+            color: white;
+        }
+
+        /* 内容模块 */
+        section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            color: #4a90e2;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #e0e6ed;
+            display: inline-block;
+        }
+
+        /* 个人信息 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .info-item {
+            padding: 10px;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #555;
+            margin-right: 5px;
+        }
+
+        /* 经历模块 */
+        .timeline {
+            border-left: 3px solid #4a90e2;
+            padding-left: 20px;
+            margin-left: 10px;
+        }
+
+        .timeline-item {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #4a90e2;
+        }
+
+        .timeline-date {
+            color: #4a90e2;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .timeline-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        /* 兴趣爱好 */
+        .hobbies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .hobby-item {
+            background: #f0f4f8;
+            padding: 12px 20px;
+            border-radius: 30px;
+            transition: all 0.3s;
+        }
+
+        .hobby-item:hover {
+            background: #4a90e2;
+            color: white;
+        }
+
+        /* 图片展示 */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* 底部 */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 20px;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header>
+            <img src="https://picsum.photos/200/200" alt="个人头像" class="avatar">
+            <h1>张明</h1>
+            <p class="title">全栈开发爱好者 | 设计创作者</p>
+        </header>
+
+        <!-- 导航栏 -->
+        <nav>
+            <ul>
+                <li><a href="#info">个人信息</a></li>
+                <li><a href="#school">校园经历</a></li>
+                <li><a href="#work">工作经历</a></li>
+                <li><a href="#hobbies">兴趣爱好</a></li>
+                <li><a href="#gallery">照片展示</a></li>
+            </ul>
+        </nav>
+
+        <!-- 个人信息 -->
+        <section id="info">
+            <h2>个人信息</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">姓名：</span>张明
+                </div>
+                <div class="info-item">
+                    <span class="info-label">年龄：</span>24岁
+                </div>
+                <div class="info-item">
+                    <span class="info-label">电话：</span>13800138000
+                </div>
+                <div class="info-item">
+                    <span class="info-label">邮箱：</span>zhangming@email.com
+                </div>
+                <div class="info-item">
+                    <span class="info-label">学历：</span>本科
+                </div>
+                <div class="info-item">
+                    <span class="info-label">专业：</span>计算机科学与技术
+                </div>
+                <div class="info-item">
+                    <span class="info-label">毕业院校：</span>北京理工大学
+                </div>
+                <div class="info-item">
+                    <span class="info-label">现居地：</span>北京市
+                </div>
+            </div>
+        </section>
+
+        <!-- 校园经历 -->
+        <section id="school">
+            <h2>校园经历</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2020.09 - 2024.06</div>
+                    <div class="timeline-title">北京理工大学 - 计算机科学与技术专业</div>
+                    <p>主修课程：数据结构、计算机网络、数据库原理、操作系统、前端开发等</p>
+                    <p>获得校级二等奖学金、三好学生荣誉称号</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2022.09 - 2023.06</div>
+                    <div class="timeline-title">校学生会技术部部长</div>
+                    <p>负责校园活动网站开发与维护</p>
+                    <p>组织技术分享会，提升团队技术水平</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2021.03 - 2022.07</div>
+                    <div class="timeline-title">计算机协会副会长</div>
+                    <p>策划并举办校园编程大赛</p>
+                    <p>为新生提供编程入门指导</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 工作经历 -->
+        <section id="work">
+            <h2>工作经历</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2024.07 - 至今</div>
+                    <div class="timeline-title">前端开发工程师 - 科技有限公司</div>
+                    <p>负责公司官网及管理系统的前端开发与优化</p>
+                    <p>使用Vue、React等框架开发响应式Web应用</p>
+                    <p>参与产品需求分析与技术方案设计</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2023.07 - 2024.02</div>
+                    <div class="timeline-title">Web前端实习生 - 互联网科技公司</div>
+                    <p>协助开发企业官网，完成页面制作与交互实现</p>
+                    <p>参与项目测试与bug修复工作</p>
+                    <p>学习并应用前端工程化开发流程</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 兴趣爱好 -->
+        <section id="hobbies">
+            <h2>兴趣爱好</h2>
+            <div class="hobbies">
+                <div class="hobby-item">编程开发</div>
+                <div class="hobby-item">摄影</div>
+                <div class="hobby-item">旅行</div>
+                <div class="hobby-item">阅读</div>
+                <div class="hobby-item">篮球</div>
+                <div class="hobby-item">音乐</div>
+                <div class="hobby-item">电影</div>
+                <div class="hobby-item">美食</div>
+            </div>
+        </section>
+
+        <!-- 照片展示 -->
+        <section id="gallery">
+            <h2>照片展示</h2>
+            <div class="gallery">
+                <img src="https://picsum.photos/400/300?random=1" alt="照片1">
+                <img src="https://picsum.photos/400/300?random=2" alt="照片2">
+                <img src="https://picsum.photos/400/300?random=3" alt="照片3">
+                <img src="https://picsum.photos/400/300?random=4" alt="照片4">
+                <img src="https://picsum.photos/400/300?random=5" alt="照片5">
+                <img src="https://picsum.photos/400/300?random=6" alt="照片6">
+            </div>
+        </section>
+
+        <!-- 底部 -->
+        <footer>
+            <p>© 2025 个人简介网站 | 感谢访问</p>
+        </footer>
+    </div>
+</body>
+</html>
